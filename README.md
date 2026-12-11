@@ -150,8 +150,3 @@ The O3 standard files in this repository are licensed under the Creative Commons
 All communications regarding use of O3 should be directed to cmayo@med.umich.edu  or to the AAPM Big Data Subcommittee (https://www.aapm.org/org/structure/default.asp?committee_code=BDS)
 The O3 website provides the tools for reviewing current, future and prior versions of the O3 standard at https://o3standard.net/
 
-## Adding a new release (for maintainers)
-
-1. Create the folder `Releases/O3_<date>/` and add the release's files, named as in the table above. Use the same files as on o3standard.net, so both places offer identical downloads.
-2. In this README, move the previous release from **Current release** to the top of **Former releases**, add the new release under **Current release** with its files, sizes and release notes, and add it to the **Releases:** line.
-3. If the release has an OWL file, replace `LatestOWL/latest_o3standard.owl` with it and update the version named in `LatestOWL/README.md` and in the "Latest OWL file" section above.
