@@ -1,0 +1,4 @@
+# The O3 standard files are stored byte-for-byte as published on https://o3standard.net:
+# no line-ending conversion, so downloads from GitHub and from the website are identical.
+Releases/** -text
+LatestOWL/*.owl -text

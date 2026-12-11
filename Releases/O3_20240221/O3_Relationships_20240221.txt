@@ -1,0 +1,117 @@
+KeyElement	Subject	RelationshipCategory	Predicate	Cardinality				
+Patient	RadationTherapyCourse	ChildElement-Of	Patient	Many to One		RadationTherapyCourse	 part-of 	Patient	
+Patient	RTPrescription	ChildElement-Of	Patient	Many to One		RTPrescription	 part-of 	Patient	
+Patient	DiagnosisAndStaging	ChildElement-Of	Patient	Many to One		DiagnosisAndStaging	 part-of 	Patient	
+Patient	TreatedRadiationTherapyPlan	ChildElement-Of	Patient	Many to One		TreatedRadiationTherapyPlan	 part-of 	Patient	
+Patient	ReIrradiationEvaluation	ChildElement-Of	Patient	Many to One		ReIrradiationEvaluation	 part-of 	Patient	
+Patient	PatientTreatmentOutcome	ChildElement-Of	Patient	Many to One		PatientTreatmentOutcome	 part-of 	Patient	
+Patient	PlanningStructureSet	ChildElement-Of	Patient	Many to One		PlanningStructureSet	 part-of 	Patient	
+Patient					*		 characteristic-of 		
+Patient	ProviderReportedToxicity	ChildElement-Of	Patient	Many to One		ProviderReportedToxicity	 part-of 	Patient	
+Patient	PatientReportedOutcome	ChildElement-Of	Patient	Many to One		PatientReportedOutcome	 part-of 	Patient	
+Patient	PatientInformation	ChildElement-Of	Patient	Many to One		PatientInformation	 part-of 	Patient	
+Patient	LabResult	ChildElement-Of	Patient	Many to One		LabResult	 part-of 	Patient	
+Patient	SupportiveMedication	ChildElement-Of	Patient	Many to One		SupportiveMedication	 part-of 	Patient	
+Patient	SysTherCourse	ChildElement-Of	Patient	Many to One		SysTherCourse	 part-of 	Patient	
+Patient	InterventionalProceedure	ChildElement-Of	Patient	Many to One		InterventionalProceedure	 part-of 	Patient	
+Patient	Charge	ChildElement-Of	Patient	Many to One		Charge	 part-of 	Patient	
+PatientInformation	PatientInformation	ChildElement-Of	Patient	ManyToOne		PatientInformation	 part-of 	Patient	
+DiagStaging	DiagnosisAndStaging	ChildElement-Of	Patient	OneToMany		DiagnosisAndStaging	 part-of 	Patient	
+DiagStaging	DiagnosisAndStaging	InstanceAssociated-with	RTCourse	OneToMany	*	DiagnosisAndStaging	 characteristic-of 	RTCourse	
+DiagStaging	DiagnosisAndStaging	InstanceAssociated-with	SysTherCourse	OneToOne	*	DiagnosisAndStaging	 characteristic-of 	SysTherCourse	
+DiagStaging	DiagnosisAndStaging	InstanceAssociated-with	InterventionalProceedure	OneToMany	*	DiagnosisAndStaging	 characteristic-of 	InterventionalProceedure	
+DiagStagingProst	DiagnosisAndStagingProstate	ChildElement-Of	DiagnosisAndStaging	One to One		DiagnosisAndStagingProstate	 part-of 	DiagnosisAndStaging	
+DiagStagingTreatmentOverview	DiagnosisAndStagingTreatmentOverview	ChildElement-Of	DiagnosisAndStaging	One to One		DiagnosisAndStagingTreatmentOverview	 part-of 	DiagnosisAndStaging	
+PatientTreatmentOutcome	PatientTreatmentOutcome	ChildElement-Of	Patient	Many to One		PatientTreatmentOutcome	 part-of 	Patient	
+PatientTreatmentOutcome	PatientTreatmentOutcome	InstanceAssociated-with	RTCourse	One To Many	*	PatientTreatmentOutcome	 characteristic-of 	RTCourse	
+PatientTreatmentOutcome	PatientTreatmentOutcome	InstanceAssociated-with	SysTherCourse	OneToMany	*	PatientTreatmentOutcome	 characteristic-of 	SysTherCourse	
+PatientTreatmentOutcome	PatientTreatmentOutcome	InstanceAssociated-with	InterventionalProceedure	OneToMany	*	PatientTreatmentOutcome	 characteristic-of 	InterventionalProceedure	
+ProviderReportedToxicity	ProviderReportedToxicity	ChildElement-Of	Patient	Many To One		ProviderReportedToxicity	 part-of 	Patient	
+ProviderReportedToxicity	ProviderReportedToxicity	InstanceAssociated-with	RTCourse	One To Many	*	ProviderReportedToxicity	 characteristic-of 	RTCourse	
+ProviderReportedToxicity	ProviderReportedToxicity	InstanceAssociated-with	SysTherCourse	One To Many	*	ProviderReportedToxicity	 characteristic-of 	SysTherCourse	
+ProviderReportedToxicity	ProviderReportedToxicity	InstanceAssociated-with	InterventionalProceedure	One To Many	*	ProviderReportedToxicity	 characteristic-of 	InterventionalProceedure	
+PRO	PatientReportedOutcome	ChildElement-Of	Patient	Many To One		PatientReportedOutcome	 part-of 	Patient	
+PRO	PatientReportedOutcome	InstanceAssociated-with	RTCourse	One To Many	*	PatientReportedOutcome	 characteristic-of 	RTCourse	
+PRO	PatientReportedOutcome	InstanceAssociated-with	SysTherCourse	One To Many	*	PatientReportedOutcome	 characteristic-of 	SysTherCourse	
+PRO	PatientReportedOutcome	InstanceAssociated-with	InterventionalProceedure	One To Many	*	PatientReportedOutcome	 characteristic-of 	InterventionalProceedure	
+PerformanceScore	PerformanceScore	ChildElement-Of	Patient	Many to One		PerformanceScore	 part-of 	Patient	
+RTCourse	RTCourse	ChildElement-Of	Patient	Many to One		RTCourse	 part-of 	Patient	
+RTCourse	DiagnosisAndStaging	InstanceAssociated-with	RTCourse	Many to One	*	DiagnosisAndStaging	 characteristic-of 	RTCourse	
+RTCourse	RTPrescription	InstanceAssociated-with	RTCourse	Many to One	*	RTPrescription	 characteristic-of 	RTCourse	
+RTCourse	RTTreatedPlan	ChildElement-Of	RTCourse	Many to One		RTTreatedPlan	 part-of 	RTCourse	
+RTCourseTarget	RTCourseTargetDose	ChildElement-Of	RTCourse	Many to One		RTCourseTargetDose	 part-of 	RTCourse	
+RTCourseEvent	RTCourseEvent	ChildElement-Of	RTCourse	Many to One		RTCourseEvent	 part-of 	RTCourse	
+RTCourseSession	RTCourseSession	ChildElement-Of	RTCourse	Many to One		RTCourseSession	 part-of 	RTCourse	
+RTCourseSession	RTTreatedPlanFraction	ChildElement-Of	RTCourseSession	Many to One		RTTreatedPlanFraction	 part-of 	RTCourseSession	
+RTPrescription	RTPrescription	ChildElement-Of	Patient	Many to One		RTPrescription	 part-of 	Patient	
+RTPrescription	RTPrescription	ChildElement-Of	RTCourse	Many to One		RTPrescription	 part-of 	RTCourse	
+RTPrescription	RTPrescription	InstanceAssociated-with	DiagnosisAndStaging	One to Many	*	RTPrescription	 characteristic-of 	DiagnosisAndStaging	
+RTPrescription	RTPrescriptionTargetDose	ChildElement-Of	RTPrescription	Many to One		RTPrescriptionTargetDose	 part-of 	RTPrescription	
+RTPrescription	RTPrescriptionDVHObjectives	ChildElement-Of	RTPrescription	Many to One		RTPrescriptionDVHObjectives	 part-of 	RTPrescription	
+RTPrescription	RTTreatedPlan	InstanceAssociated-with	RTPrescription	Many to One	*	RTTreatedPlan	 characteristic-of 	RTPrescription	
+RTPrescriptionTarget	RTPrescriptionTargetDose	ChildElement-Of	RTPrescription	Many to One		RTPrescriptionTargetDose	 part-of 	RTPrescription	
+RTPrescriptionDoseObjective	RTPrescriptionDoseObjective	ChildElement-Of	RTPrescription	Many to One		RTPrescriptionDoseObjective	 part-of 	RTPrescription	
+RTTreatedPlan	RTTreatedPlan	ChildElement-Of	RTCourse	Many to One		RTTreatedPlan	 part-of 	RTCourse	
+RTTreatedPlan	RTPlanningStructureSet	ChildElement-Of	RTTreatedPlan	One to One		RTPlanningStructureSet	 part-of 	RTTreatedPlan	
+RTTreatedPlan	DVHCurve	ChildElement-Of	RTTreatedPlan	Many to One		DVHCurve	 part-of 	RTTreatedPlan	
+RTTreatedPlan	DVHMetric	ChildElement-Of	RTTreatedPlan	Many to One		DVHMetric	 part-of 	RTTreatedPlan	
+RTTreatedPlan	RTTreatedPlanDetails_XRT	ChildElement-Of	RTTreatedPlan	Many to One		RTTreatedPlanDetails_XRT	 part-of 	RTTreatedPlan	
+RTTreatedPlan	RTTreatedPlanDetails_Brachy	ChildElement-Of	RTTreatedPlan	Many to One		RTTreatedPlanDetails_Brachy	 part-of 	RTTreatedPlan	
+RTTreatedPlan	RTTreatedPlanDetails_Particles	ChildElement-Of	RTTreatedPlan	Many to One		RTTreatedPlanDetails_Particles	 part-of 	RTTreatedPlan	
+RTTreatedPlan	RTPrescription	InstanceAssociated-with	RTTreatedPlan	One to Many	*	RTPrescription	 characteristic-of 	RTTreatedPlan	
+RTTreatedPlan	Image	InstanceAssociated-with	RTTreatedPlan	Many to One	*	Image	 characteristic-of 	RTTreatedPlan	
+RTTreatedPlan	RTTreatedPlan	InstanceAssociated-with	ReIrradiationEvaluation	Many to One	*	RTTreatedPlan	 characteristic-of 	ReIrradiationEvaluation	
+RTTreatedPlanTarget	RTTreatedPlanTargetDose	ChildElement-Of	RTTreatedPlan	Many to One		RTTreatedPlanTargetDose	 part-of 	RTTreatedPlan	
+ReIrradiationEvaluation	ReIrradiation Evaluation	ChildElement-Of	Patient	Many to One		ReIrradiation Evaluation	 part-of 	Patient	
+ReIrradiationEvaluation	ReIrradiation Evaluation	InstanceAssociated-with	RTCourse	Many to One	*	ReIrradiation Evaluation	 characteristic-of 	RTCourse	
+ReIrradiationEvaluation	RTTreatedPlan	InstanceAssociated-with	ReIrradiation Evaluation	Many to One	*	RTTreatedPlan	 characteristic-of 	ReIrradiation Evaluation	
+RTTreatedPlanDetailsXRT	RTTreatedPlanDetailsXRT	ChildElement-Of	RTTreatedPlan	One to One		RTTreatedPlanDetailsXRT	 part-of 	RTTreatedPlan	
+RTTreatedPlanDetailsBrachytherapy	RTTreatedPlanDetailsBrachytherapy	ChildElement-Of	RTTreatedPlan	One to One		RTTreatedPlanDetailsBrachytherapy	 part-of 	RTTreatedPlan	
+RTTreatedPlanDetailsRadiopharmaceutical	RTTreatedPlanDetailsRadiopharmaceutical	ChildElement-Of	RTTreatedPlan	One to One		RTTreatedPlanDetailsRadiopharmaceutical	 part-of 	RTTreatedPlan	
+RTTreatedPlanDetailsHadrons	RTTreatedPlanDetailsHadrons	ChildElement-Of	RTTreatedPlan	One to One		RTTreatedPlanDetailsHadrons	 part-of 	RTTreatedPlan	
+RTTreatedFieldDetailsHadrons	RTTreatedFieldDetailsHadrons	ChildElement-Of	RTTreatedPlanDetailsHadron	Many to One		RTTreatedFieldDetailsHadrons	 part-of 	RTTreatedPlanDetailsHadron	
+RTTreatedPlanFraction	RTTreatedPlanFraction	ChildElement-Of	RTTreatedPlan	Many to One		RTTreatedPlanFraction	 part-of 	RTTreatedPlan	
+RTTreatedPlanFraction	RTTreatedPlanFraction	ChildElement-Of	RTCourseSession	Many to One		RTTreatedPlanFraction	 part-of 	RTCourseSession	
+RTTreatedFieldFraction	RTTreatedFieldFraction	ChildElement-Of	RTTreatedPlanFraction	Many to One		RTTreatedFieldFraction	 part-of 	RTTreatedPlanFraction	
+DVHCurve	DVHCurve	ChildElement-Of	RTTreatedPlan	Many to One		DVHCurve	 part-of 	RTTreatedPlan	
+DVHCurve	DVHMetric	InstanceAssociated-with	DVHCurve	Many to One	*	DVHMetric	 characteristic-of 	DVHCurve	
+DVHMetric	DVHMetric	ChildElement-Of	RTTreatedPlan	Many to One		DVHMetric	 part-of 	RTTreatedPlan	
+DVHMetric	DVHMetric	InstanceAssociated-with	DVHCurve	Many to One	*	DVHMetric	 characteristic-of 	DVHCurve	
+RTPlanningStructureSet	RTPlanningStructureSet	ChildElement-Of	RTTreatedPlan	One to Many		RTPlanningStructureSet	 part-of 	RTTreatedPlan	
+RTPlanningStructureSet	RTPlanning Structure	ChildElement-Of	RTPlanningStructureSet	Many to One		RTPlanning Structure	 part-of 	RTPlanningStructureSet	
+RTPlanningStructure	RTPlanningStructure	ChildElement-Of	RTPlanningStructureSet	Many to One		RTPlanningStructure	 part-of 	RTPlanningStructureSet	
+RTPlanningStructure	RTPlanningStructure	InstanceAssociated-with	DVHCurve	One to One	*	RTPlanningStructure	 characteristic-of 	DVHCurve	
+Image	Image	ChildElement-Of	Patient	Many to One		Image	 part-of 	Patient	
+Image	RTCourse	InstanceAssociated-with	Image	One to Many	*	RTCourse	 characteristic-of 	Image	
+Image	RTCourseSession	InstanceAssociated-with	Image	One to Many	*	RTCourseSession	 characteristic-of 	Image	
+LabResult	LabResult	ChildElement-Of	Patient	Many to One		LabResult	 part-of 	Patient	
+LabResult	LabResult	InstanceAssociated-with	RTCourse	Many to One	*	LabResult	 characteristic-of 	RTCourse	
+LabResult	LabResult	InstanceAssociated-with	SysTherCourse	Many to One	*	LabResult	 characteristic-of 	SysTherCourse	
+LabResult	LabResult	InstanceAssociated-with	InterventionalProcedure	Many to One	*	LabResult	 characteristic-of 	InterventionalProcedure	
+SupportiveMedication	SupportiveMedication	ChildElement-Of	Patient	Many to One		SupportiveMedication	 part-of 	Patient	
+SupportiveMedication	SupportiveMedication	InstanceAssociated-with	RTCourse	Many to One	*	SupportiveMedication	 characteristic-of 	RTCourse	
+SupportiveMedication	SupportiveMedication	InstanceAssociated-with	SysTherCourse	Many to One	*	SupportiveMedication	 characteristic-of 	SysTherCourse	
+SupportiveMedication	SupportiveMedication	InstanceAssociated-with	InterventionalProcedure	Many to One	*	SupportiveMedication	 characteristic-of 	InterventionalProcedure	
+FunctionTestResults	FunctionalTestResult	ChildElement-Of	Patient	Many to One		FunctionalTestResult	 part-of 	Patient	
+FunctionTestResults	FunctionalTestResult	InstanceAssociated-with	RTCourse	Many to One	*	FunctionalTestResult	 characteristic-of 	RTCourse	
+FunctionTestResults	FunctionalTestResult	InstanceAssociated-with	SysTherCourse	Many to One	*	FunctionalTestResult	 characteristic-of 	SysTherCourse	
+FunctionTestResults	FunctionalTextResult	InstanceAssociated-with	InterventionalProcedure	Many to One	*	FunctionalTextResult	 characteristic-of 	InterventionalProcedure	
+SysTherCourse	SysTherCourse	ChildElement-Of	Patient	Many to One		SysTherCourse	 part-of 	Patient	
+SysTherCourse	SysTherCourse	InstanceAssociated-with	DiagnosisAndStaging	One to Many	*	SysTherCourse	 characteristic-of 	DiagnosisAndStaging	
+SysTherCycleDrugsChemo	SysTherCycleDrugsChemo	ChildElement-Of	SysThereCycle	Many to One		SysTherCycleDrugsChemo	 part-of 	SysThereCycle	
+SysTherCycleDrugsADT	SysTherCycleDrugsADT	ChildElement-Of	SysThereCycle	Many to One		SysTherCycleDrugsADT	 part-of 	SysThereCycle	
+SysTherCycleDrugsImmuno	SysTherCycleDrugsImmuno	ChildElement-Of	SysTherCycle	Many to One		SysTherCycleDrugsImmuno	 part-of 	SysTherCycle	
+SysTherCycleDrugsImmuno	SysTherCycleDrugsImmuno	ChildElement-Of	SysThereCoruse	OneToMany		SysTherCycleDrugsImmuno	 part-of 	SysThereCoruse	
+InterventionalProcedure	InterventionalProcedure	ChildElement-Of	Patient	Many to One		InterventionalProcedure	 part-of 	Patient	
+InterventionalProcedure	InterventionalProcedure	InstanceAssociated-with	Diagnosis and Staging	One to Many	*	InterventionalProcedure	 characteristic-of 	Diagnosis and Staging	
+InterventionalProcedure	RTCourse	InstanceAssociated-with	InterventionalProcedure	One to Many	*	RTCourse	 characteristic-of 	InterventionalProcedure	
+InterventionalProcedure	SysTher	InstanceAssociated-with	InterventionalProcedure	Many to Many	*	SysTher	 characteristic-of 	InterventionalProcedure	
+PatientEncounter	PatientEncounter	ChildElement-Of	Patient	Many to One		PatientEncounter	 part-of 	Patient	
+PatientEncounter	PatientEncounter	InstanceAssociated-with	RTCourse	Many to One	*	PatientEncounter	 characteristic-of 	RTCourse	
+PatientEncounter	PatientEncounter	InstanceAssociated-with	SysTherCourse	Many to One	*	PatientEncounter	 characteristic-of 	SysTherCourse	
+PatientEncounter	PatientEncounter	InstanceAssociated-with	InterventionalProcedure	Many to One	*	PatientEncounter	 characteristic-of 	InterventionalProcedure	
+Charge	Charge	ChildElement-Of	Patient	Many to One		Charge	 part-of 	Patient	
+Charge	Charge	InstanceAssociated-with	RTCourse	Many to One	*	Charge	 characteristic-of 	RTCourse	
+Charge	Charge	InstanceAssociated-with	SysTherCourse	Many to One	*	Charge	 characteristic-of 	SysTherCourse	
+Charge	Charge	InstanceAssociated-with	InterventionalProcedure	Many to One	*	Charge	 characteristic-of 	InterventionalProcedure	
+Charge	Charge	InstanceAssociated-with	PatientEncoutner	Many to One	*	Charge	 characteristic-of 	PatientEncoutner	
